@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone - Writeup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Global Variables --- */
+        :root {
+            --bg-color: #f4f4f5;
+            --text-main: #18181b;
+            --text-muted: #52525b;
+            --accent-color: #0d9488;
+            --code-bg: #27272a;
+            --code-text: #4ade80;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Space Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: var(--font-code);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: var(--font-code);
+            font-weight: 700;
+            border: 1px solid var(--text-main);
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .back-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        /* --- Content Styling --- */
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e4e4e7;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-family: var(--font-code);
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        h3 {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        /* --- Code Blocks --- */
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-code);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-color);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* --- Challenge Quote --- */
+        blockquote {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* --- Flag Styling --- */
+        .flag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* --- Challenge Separator --- */
+        hr {
+            border: none;
+            border-top: 1px solid #e4e4e7;
+            margin: 35px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Capstone Writeup</h1>
+        <a href="../../writeups.html" class="back-btn">Back to List</a>
+    </header>
+
+    <div class="content">
+
+        <!-- Challenge 1 -->
+        <h2>// Challenge 01 - dead-drop</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I executed the following command to create
+            the agent.txt file with the required message:
+        </p>
+
+        <div class="code-block">echo "the saffron willow flies at saffron" &gt; /tmp/dropbox/agent.txt</div>
+
+        <p>
+            I then changed the group of the file to
+            couriers using the following command:
+        </p>
+
+        <div class="code-block">chgrp couriers /tmp/dropbox/agent.txt</div>
+
+        <p>
+            Finally, I opened the courier log file
+            and obtained the flag:
+        </p>
+
+        <div class="code-block">cat /var/log/deaddrop/courier.log</div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{d34d_dr0p_d3l1v3r3d_1d8ec649}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 2 -->
+        <h2>// Challenge 02 - speak-faster</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I searched for readable key files using
+            the following command:
+        </p>
+
+        <div class="code-block">find / -type f -name "*.key*" -readable 2&gt;/dev/null</div>
+
+        <p>
+            I found the deploy.key file at the
+            following location:
+        </p>
+
+        <div class="code-block">/usr/local/share/keys/deploy.key</div>
+
+        <p>
+            I navigated to the gate directory:
+        </p>
+
+        <div class="code-block">cd /opt/gate</div>
+
+        <p>
+            I then executed the following command
+            and obtained the flag:
+        </p>
+
+        <div class="code-block">cat /usr/local/share/keys/deploy.key | ./gatekeeper</div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{l3t_th3_p1p3_d0_th3_t4lk1ng_c24bc68a}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 3 -->
+        <h2>// Challenge 03 - the-heist</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            The flag was divided into three pieces
+            and stored in different locations.
+        </p>
+
+        <h3>Finding the First Piece</h3>
+
+        <p>
+            I connected to the server using SSH
+            and executed the following command:
+        </p>
+
+        <div class="code-block">nc localhost 31337 | grep "drop"</div>
+
+        <p>
+            I received the following output:
+        </p>
+
+        <div class="code-block">Psst. Listen close: the drop is live at http://localhost:8080/drop  |  piece 1 of 3: th3_h31st_96_</div>
+
+        <p>
+            From this output, I obtained the first
+            piece of the flag:
+        </p>
+
+        <div class="code-block">th3_h31st_96_</div>
+
+        <h3>Finding the Second Piece</h3>
+
+        <p>
+            I downloaded the file from the URL
+            mentioned in the output:
+        </p>
+
+        <div class="code-block">wget http://localhost:8080/drop</div>
+
+        <p>
+            I opened the downloaded file:
+        </p>
+
+        <div class="code-block">cat drop</div>
+
+        <p>
+            The file contained the following message:
+        </p>
+
+        <blockquote>
+            Empty envelope.<br>
+            Amateurs read the letter. Professionals read the envelope.
+        </blockquote>
+
+        <p>
+            Based on this hint, I executed the
+            following command:
+        </p>
+
+        <div class="code-block">curl -i http://localhost:8080/drop</div>
+
+        <p>
+            I then extracted the blueprints archive:
+        </p>
+
+        <div class="code-block">tar -xzf blueprints.tar.gz -C blueprints</div>
+
+        <p>
+            I opened the inside_man.txt file
+            using the following command:
+        </p>
+
+        <div class="code-block">cat basement/boiler_room/vents/junction/inside_man.txt</div>
+
+        <p>
+            The file contained the following message:
+        </p>
+
+        <blockquote>
+            It's me. The inside man.<br>
+            Piece 2 of 3: w3nt_0ff_44a_<br><br>
+
+            The vault is /vault. Nobody but root gets in...
+            except somebody left a lockpick on this machine
+            that runs as root. It shouldn't. Find it.<br>
+            (Hint: it has a very special permission bit.)<br>
+            Then point it at the ledger: /vault/ledger.txt
+        </blockquote>
+
+        <p>
+            I obtained the second piece of the flag:
+        </p>
+
+        <div class="code-block">w3nt_0ff_44a_</div>
+
+        <h3>Finding the Third Piece</h3>
+
+        <p>
+            Based on the hint, I searched for
+            root-owned setuid programs:
+        </p>
+
+        <div class="code-block">find / -type f -user root -perm -4000 2&gt;/dev/null</div>
+
+        <p>
+            I found the lockpick program at
+            the following location:
+        </p>
+
+        <div class="code-block">/usr/local/bin/lockpick</div>
+
+        <p>
+            I executed the following command
+            to retrieve the final piece:
+        </p>
+
+        <div class="code-block">/usr/local/bin/lockpick ledger.txt</div>
+
+        <p>
+            The third piece of the flag was:
+        </p>
+
+        <div class="code-block">w1th0ut_4_h1tch_212</div>
+
+        <p>
+            Finally, I combined all three pieces
+            to obtain the complete flag.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{th3_h31st_96_w3nt_0ff_44a_w1th0ut_4_h1tch_212}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 4 -->
+        <h2>// Challenge 04 - the-night-shift</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            After reading the README.txt file,
+            I understood that the first step was
+            to identify who broke into the system.
+        </p>
+
+        <h3>Investigating the Log File</h3>
+
+        <p>
+            I downloaded the authentication log
+            using the following command:
+        </p>
+
+        <div class="code-block">wget "http://localhost:8080/auth.log"</div>
+
+        <p>
+            I searched for the keyword "user"
+            inside the log file:
+        </p>
+
+        <div class="code-block">grep "user" auth.log</div>
+
+        <p>
+            I found the following entry:
+        </p>
+
+        <div class="code-block">2026-11-06T04:27:30 ERROR sudo: nightowl : user NOT in sudoers ; COMMAND=/bin/cat /srv/incident/flag.txt</div>
+
+        <p>
+            I then searched for all entries related
+            to the user nightowl:
+        </p>
+
+        <div class="code-block">grep "nightowl" auth.log</div>
+
+        <p>
+            I received the following output:
+        </p>
+
+        <div class="code-block">2026-11-06T01:43:28 ERROR useradd: account 'nightowl' created outside change window by an unknown session
+2026-11-06T04:27:30 ERROR sudo: nightowl : user NOT in sudoers ; COMMAND=/bin/cat /srv/incident/flag.txt</div>
+
+        <p>
+            I tried accessing the incident directory
+            using the following command:
+        </p>
+
+        <div class="code-block">cd /srv/incident</div>
+
+        <p>
+            However, I was unable to access the directory.
+        </p>
+
+        <h3>Investigating Nightowl's Files</h3>
+
+        <p>
+            I searched for files owned by the user
+            nightowl using the following command:
+        </p>
+
+        <div class="code-block">find / -type f -user nightowl 2&gt;/dev/null</div>
+
+        <p>
+            I found the following three files:
+        </p>
+
+        <div class="code-block">/var/tmp/.n/keys.log
+/var/tmp/.n/loot.tar
+/var/tmp/.n/todo.txt</div>
+
+        <p>
+            I opened the keys.log file:
+        </p>
+
+        <div class="code-block">cat /var/tmp/.n/keys.log</div>
+
+        <p>
+            The file contained the following information:
+        </p>
+
+        <div class="code-block"># keystroke capture, tty3 (times since capture started)
+[+00:00:12] responder&gt; ls -la /srv/incident
+[+00:00:20] responder&gt; less notes.txt
+[+00:00:56] responder&gt; ssh responder@backup01
+[+00:00:59] (password prompt) ir-c3364a92
+[+00:01:25] responder&gt; exit
+[+00:01:27] responder&gt; # same password everywhere, lol'</div>
+
+        <p>
+            From the captured keystrokes, I obtained
+            the password of the responder user:
+        </p>
+
+        <div class="code-block">ir-c3364a92</div>
+
+        <h3>Accessing the Flag</h3>
+
+        <p>
+            I switched to the responder user:
+        </p>
+
+        <div class="code-block">su responder</div>
+
+        <p>
+            I entered the password obtained from
+            the keys.log file.
+        </p>
+
+        <p>
+            After successfully switching users,
+            I accessed the flag file:
+        </p>
+
+        <div class="code-block">cat /srv/incident/flag.txt</div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{th3_n1ght_0wl_l3ft_tr4cks_805ff22d}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 5 -->
+        <h2>// Challenge 05 - the-staff-directory</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I started by reading the welcome.txt file:
+        </p>
+
+        <div class="code-block">cat welcome.txt</div>
+
+        <p>
+            The file contained the following message:
+        </p>
+
+        <blockquote>
+            Welcome aboard!<br><br>
+
+            Your first assignment: grab a copy of the
+            quarterly report from the vault (/srv/vault).
+            Only members of the vault team can open it,
+            and you're not on the team yet.
+            Paperwork takes 6-8 weeks.<br><br>
+
+            Get to know your coworkers. The staff directory
+            is a great place to start, and people here
+            love to talk.<br><br>
+
+            - HR
+        </blockquote>
+
+        <h3>Exploring the Staff Directories</h3>
+
+        <p>
+            I navigated to the parent directory
+            and listed its contents:
+        </p>
+
+        <div class="code-block">cd ..
+ls</div>
+
+        <p>
+            I found the following directories:
+        </p>
+
+        <div class="code-block">dana  lena  marcus  newhire  priya  raj</div>
+
+        <p>
+            I tried accessing these directories,
+            but I was only able to access the
+            marcus directory.
+        </p>
+
+        <h3>Checking the Vault Permissions</h3>
+
+        <p>
+            I checked the permissions of the vault
+            directory using the following command:
+        </p>
+
+        <div class="code-block">ls -ld /srv/vault</div>
+
+        <p>
+            I received the following output:
+        </p>
+
+        <div class="code-block">drwxr-x--- 2 root vault 34 Nov 23 21:30 /srv/vault</div>
+
+        <p>
+            I then checked the members of the
+            vault group:
+        </p>
+
+        <div class="code-block">getent group vault</div>
+
+        <p>
+            I received the following output:
+        </p>
+
+        <div class="code-block">vault:x:1006:raj,lena</div>
+
+        <p>
+            I found that raj and lena were members
+            of the vault group, but marcus was not.
+        </p>
+
+        <h3>Finding Raj's Password</h3>
+
+        <p>
+            I continued exploring the marcus directory
+            to find any clues related to raj or lena.
+        </p>
+
+        <p>
+            I eventually found a hidden file named
+            .sticky_note inside the following directory:
+        </p>
+
+        <div class="code-block">/home/marcus/desk/drawer</div>
+
+        <p>
+            I had missed this file during my initial
+            search because it was hidden.
+        </p>
+
+        <p>
+            I opened the hidden file:
+        </p>
+
+        <div class="code-block">cat /home/marcus/desk/drawer/.sticky_note</div>
+
+        <p>
+            The file contained the following message:
+        </p>
+
+        <blockquote>
+            raj's new password: 3dfdfe72-vault-19c4<br>
+            he made me promise not to write it down. oops.
+        </blockquote>
+
+        <h3>Accessing the Quarterly Report</h3>
+
+        <p>
+            Using the password obtained from the
+            hidden file, I switched to the user raj:
+        </p>
+
+        <div class="code-block">su raj</div>
+
+        <p>
+            I entered the following password:
+        </p>
+
+        <div class="code-block">3dfdfe72-vault-19c4</div>
+
+        <p>
+            After successfully switching users,
+            I accessed the quarterly report
+            inside the vault directory:
+        </p>
+
+        <div class="code-block">cat /srv/vault/quarterly_report.txt</div>
+
+        <p>
+            The quarterly report contained the flag.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{g0ss1p_1s_4n_4tt4ck_v3ct0r_b1cdebe8}</span>
+        </p>
+
+    </div>
+
+</body>
+</html>

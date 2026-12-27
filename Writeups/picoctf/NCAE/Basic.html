@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic CTF onboarding - Writeup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Global Variables --- */
+        :root {
+            --bg-color: #f4f4f5;
+            --text-main: #18181b;
+            --text-muted: #52525b;
+            --accent-color: #0d9488;
+            --code-bg: #27272a;
+            --code-text: #4ade80;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Space Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: var(--font-code);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: var(--font-code);
+            font-weight: 700;
+            border: 1px solid var(--text-main);
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .back-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        /* --- Content Styling --- */
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e4e4e7;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-family: var(--font-code);
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        h3 {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        /* --- Code Blocks --- */
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-code);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* --- Challenge Quote --- */
+        blockquote {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* --- Flag Styling --- */
+        .flag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* --- Challenge Separator --- */
+        hr {
+            border: none;
+            border-top: 1px solid #e4e4e7;
+            margin: 35px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Basic CTF onboarding</h1>
+        <a href="../../writeups.html" class="back-btn">Back to List</a>
+    </header>
+
+    <div class="content">
+
+        <!-- Challenge 1 -->
+        <h2>// Challenge 01 - Copy Pasta</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            The flag can be copied directly and submitted.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{C7r1-C-C7r1-V-ac9fe1a8}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 2 -->
+        <h2>// Challenge 02 - Web Nav</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I visited the website provided in the challenge.
+            The flag was directly visible on the webpage.
+            No additional tools or techniques were required.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{br0w53r_3mp0w3r3d_002550a2}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 3 -->
+        <h2>// Challenge 03 - Download Flag</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I downloaded the file provided in the challenge
+            and opened it using Notepad. The flag was present
+            inside the downloaded file.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{d0wnl04d-600dn355-01b5cd0d}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 4 -->
+        <h2>// Challenge 04 - Webshell MOTD</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I launched the challenge instance and opened the
+            provided webshell. The flag was displayed in the
+            terminal as part of the Message of the Day (MOTD).
+        </p>
+
+        <p>
+            MOTD stands for <strong>Message of the Day</strong>.
+            It is a message commonly displayed when a user
+            logs into a Linux system.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{m07d-15-7h3-f1r57-l00k}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 5 -->
+        <h2>// Challenge 05 - SSH MOTD</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I connected to the SSH server using the connection
+            details provided in the challenge. After successfully
+            connecting, the flag was displayed in the Message
+            of the Day (MOTD).
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{s5h-m07d-712d8b5e}</span>
+        </p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entering real commands - Writeup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Global Variables --- */
+        :root {
+            --bg-color: #f4f4f5;
+            --text-main: #18181b;
+            --text-muted: #52525b;
+            --accent-color: #0d9488;
+            --code-bg: #27272a;
+            --code-text: #4ade80;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Space Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: var(--font-code);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: var(--font-code);
+            font-weight: 700;
+            border: 1px solid var(--text-main);
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .back-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        /* --- Content Styling --- */
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e4e4e7;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-family: var(--font-code);
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        h3 {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        /* --- Code Blocks --- */
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-code);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* --- Challenge Quote --- */
+        blockquote {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* --- Flag Styling --- */
+        .flag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* --- Challenge Separator --- */
+        hr {
+            border: none;
+            border-top: 1px solid #e4e4e7;
+            margin: 35px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Entering real commands Writeup</h1>
+        <a href="../../writeups.html" class="back-btn">Back to List</a>
+    </header>
+
+    <div class="content">
+
+        <!-- Challenge 1 -->
+        <h2>// Challenge 01 - giveflag: Manpage Flag</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I connected to the remote shell using the SSH
+            connection details provided in the challenge.
+            After connecting succesfully, I executed the
+            following command:
+        </p>
+
+        <div class="code-block">
+man giveflag
+        </div>
+
+        <p>
+            After opening the manual page of the
+            <code>giveflag</code> command, I found the
+            flag directly inside it.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{y0ur3_7h3_(w0)m4n_ced48adf}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 2 -->
+        <h2>// Challenge 02 - ls: Flag in a Filename</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I connected to the remote shell using SSH
+            and executed the following command:
+        </p>
+
+        <div class="code-block">
+ls
+        </div>
+
+        <p>
+            The <code>ls</code> command is used to list
+            files and directories in Linux.
+        </p>
+
+        <p>
+            After listing the contents of the current
+            directory, I noticed that the flag itself
+            was present as a filename.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{y0u_f0und_m3_1n_pla1n_s1gh7_32cbc3f3}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 3 -->
+        <h2>// Challenge 03 - cat: Flag in File Contents</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            After connecting to the remote shell using SSH,
+            I listed the files in the current directory
+            using the following command:
+        </p>
+
+        <div class="code-block">
+ls
+        </div>
+
+        <p>
+            Among the various files listed in the directory,
+            I noticed a file named <code>flag.txt</code>.
+            To view its contents, I executed the following
+            command:
+        </p>
+
+        <div class="code-block">
+cat flag.txt
+        </div>
+
+
+        <p>
+            After reading the contents of
+            <code>flag.txt</code>, I obtained the flag.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{r34d_th3_f1l3_c0nt3nt5_598854cd}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 4 -->
+        <h2>// Challenge 04 - base64: Flag in an Encoded File</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I connected to the remote shell using SSH
+            and listed the contents of the current
+            directory using the following command:
+        </p>
+
+        <div class="code-block">
+ls
+        </div>
+
+        <p>
+            Among the various files, I found a file
+            named <code>flag.txt</code>. I opened the
+            file using the following command:
+        </p>
+
+        <div class="code-block">
+cat flag.txt
+        </div>
+
+        <p>
+            Unlike the previous challenge, the file
+            did not contain the flag in plain text.
+            Instead, it contained the following
+            Base64-encoded string:
+        </p>
+
+        <div class="code-block">
+YWNhZGVteXtiNHMzNjRfMXNfbjA3XzNuY3J5cHQxMG5fOGIwODI3MjZ9
+        </div>
+
+        <p>
+            To decode the contents of the file,
+            I executed the following command:
+        </p>
+
+        <div class="code-block">
+cat flag.txt | base64 -d
+        </div>
+
+        <p>
+            After decoding the Base64 string, I obtained
+            the original flag in plain text.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{b4s364_1s_n07_3ncrypt10n_8b082726}</span>
+        </p>
+
+    </div>
+
+</body>
+</html>

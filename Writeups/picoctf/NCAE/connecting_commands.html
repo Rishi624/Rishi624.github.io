@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connecting commands - Writeup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Global Variables --- */
+        :root {
+            --bg-color: #f4f4f5;
+            --text-main: #18181b;
+            --text-muted: #52525b;
+            --accent-color: #0d9488;
+            --code-bg: #27272a;
+            --code-text: #4ade80;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Space Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: var(--font-code);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: var(--font-code);
+            font-weight: 700;
+            border: 1px solid var(--text-main);
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .back-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        /* --- Content Styling --- */
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e4e4e7;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-family: var(--font-code);
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        h3 {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        /* --- Code Blocks --- */
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-code);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* --- Challenge Quote --- */
+        blockquote {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* --- Flag Styling --- */
+        .flag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* --- Challenge Separator --- */
+        hr {
+            border: none;
+            border-top: 1px solid #e4e4e7;
+            margin: 35px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Connecting commands Writeup</h1>
+        <a href="../../writeups.html" class="back-btn">Back to List</a>
+    </header>
+
+    <div class="content">
+
+        <!-- Challenge 1 -->
+        <h2>// Challenge 01 - unlock 1</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I executed the following command:
+        </p>
+
+        <div class="code-block">
+./unlock
+        </div>
+
+        <p>
+            When prompted, I entered the magical word:
+        </p>
+
+        <div class="code-block">
+simsalabim
+        </div>
+
+        <p>
+            After pressing Enter, I obtained the flag.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{m4g1c_w0rd5_fr0m_7h3_k3yb04rd_413cb7ef}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 2 -->
+        <h2>// Challenge 02 - unlock 2</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I executed the following command using
+            the magical word "simsalabim":
+        </p>
+
+        <div class="code-block">
+echo "simsalabim" | ./unlock
+        </div>
+
+        <p>
+            After executing the command, I obtained
+            the flag.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{p1p3d_57r41gh7_1n70_57d1n_aad3287f}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 3 -->
+        <h2>// Challenge 03 - one-liner</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I executed the following one-line command
+            to complete the challenge:
+        </p>
+
+        <div class="code-block">
+echo "simsalabim" &gt; token.txt &amp;&amp; cat token.txt | ./check-token.py
+        </div>
+
+        <p>
+            After successfully executing the command,
+            I obtained the flag.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{ch41n3d_w17h_4mp3r54nd5_2d3ed95a}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 4 -->
+        <h2>// Challenge 04 - nc-pipe</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I connected to the challenge server using
+            Netcat and saved the output into
+            <code>flag.txt</code> using the following command:
+        </p>
+
+        <div class="code-block">
+nc xebec.cylabacademy.net 10585 &gt; flag.txt
+        </div>
+
+        <p>
+            I then searched for the word "academy"
+            inside the downloaded contents using
+            the following command:
+        </p>
+
+        <div class="code-block">
+cat flag.txt | grep "academy"
+        </div>
+
+        <p>
+            After executing the command, I obtained
+            the required flag.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{gr3pp1ng_7h3_f1r3h053_01c27ad7}</span>
+        </p>
+
+    </div>
+
+</body>
+</html>

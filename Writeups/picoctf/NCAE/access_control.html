@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Control - Writeup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Global Variables --- */
+        :root {
+            --bg-color: #f4f4f5;
+            --text-main: #18181b;
+            --text-muted: #52525b;
+            --accent-color: #0d9488;
+            --code-bg: #27272a;
+            --code-text: #4ade80;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Space Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: var(--font-code);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: var(--font-code);
+            font-weight: 700;
+            border: 1px solid var(--text-main);
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .back-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        /* --- Content Styling --- */
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e4e4e7;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-family: var(--font-code);
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        h3 {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        /* --- Code Blocks --- */
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-code);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* --- Challenge Quote --- */
+        blockquote {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* --- Flag Styling --- */
+        .flag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* --- Challenge Separator --- */
+        hr {
+            border: none;
+            border-top: 1px solid #e4e4e7;
+            margin: 35px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Access Control Writeup</h1>
+        <a href="../../writeups.html" class="back-btn">Back to List</a>
+    </header>
+
+    <div class="content">
+
+        <!-- Challenge 1 -->
+        <h2>// Challenge 01 - Reader</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I executed the following command to check
+            the file permissions:
+        </p>
+
+        <div class="code-block">
+ls -l
+        </div>
+
+        <p>
+            I received the following output:
+        </p>
+
+        <div class="code-block">
+---------- 1 ctf-player ctf-player 43 Nov 23 21:28 flag.txt
+        </div>
+
+        <p>
+            The flag file had no read, write, or execute
+            permissions set for anyone.
+        </p>
+
+        <p>
+            I changed the file permissions using
+            the following command:
+        </p>
+
+        <div class="code-block">
+chmod 777 flag.txt
+        </div>
+
+        <p>
+            I then opened the file to retrieve the flag:
+        </p>
+
+        <div class="code-block">
+cat flag.txt
+        </div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{1_0wn_17_s0_1_c4n_r34d_17_649d88c3}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 2 -->
+        <h2>// Challenge 02 - Excess Control</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I executed the following command:
+        </p>
+
+        <div class="code-block">
+ls -l
+        </div>
+
+        <p>
+            I received the following output:
+        </p>
+
+        <div class="code-block">
+-r-------- 1 flaguser flaguser 39 Nov 23 21:22 flag.txt
+        </div>
+
+        <p>
+            I noticed that the flag file was owned by
+            the user <code>flaguser</code>.
+        </p>
+
+        <p>
+            I switched to that user using the following
+            command:
+        </p>
+
+        <div class="code-block">
+su flaguser
+        </div>
+
+        <p>
+            After switching the user, I opened the flag file:
+        </p>
+
+        <div class="code-block">
+cat flag.txt
+        </div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{s0_1_c4n_ch4ng3_us3r$_f4f5e9c7}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 3 -->
+        <h2>// Challenge 03 - Super User</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            I executed the following command:
+        </p>
+
+        <div class="code-block">
+ls -l
+        </div>
+
+        <p>
+            I received the following output:
+        </p>
+
+        <div class="code-block">
+----r----- 1 root super 46 Nov 23 21:26 flag.txt
+        </div>
+
+        <p>
+            I noticed that the flag file belonged to
+            the <code>super</code> group.
+        </p>
+
+        <p>
+            To find the users belonging to the super group,
+            I executed the following command:
+        </p>
+
+        <div class="code-block">
+getent group super
+        </div>
+
+        <p>
+            I received the following output:
+        </p>
+
+        <div class="code-block">
+super:x:1007:administraitor
+        </div>
+
+        <p>
+            I found that the user <code>administraitor</code>
+            was a member of the super group.
+        </p>
+
+        <p>
+            I switched to that user using the following
+            command:
+        </p>
+
+        <div class="code-block">
+su administraitor
+        </div>
+
+        <p>
+            I then opened the flag file:
+        </p>
+
+        <div class="code-block">
+cat flag.txt
+        </div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{n0_r00t_ju$t_th3_r1ght_gr0up_ce3345de}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 4 -->
+        <h2>// Challenge 04 - suid-cat</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            To find a setuid program that could read
+            the root-owned flag file, I executed the
+            following command:
+        </p>
+
+        <div class="code-block">
+find / -type f -user root -perm -4000 2&gt;/dev/null
+        </div>
+
+        <p>
+            I found the <code>/usr/bin/suidcat</code>
+            program.
+        </p>
+
+        <p>
+            I executed the following command to
+            retrieve the flag:
+        </p>
+
+        <div class="code-block">
+/usr/bin/suidcat flag.txt
+        </div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{suid_cat_readz_root_81503d89}</span>
+        </p>
+
+    </div>
+
+</body>
+</html>

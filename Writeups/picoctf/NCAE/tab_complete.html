@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using Tabcomplete - Writeup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Global Variables --- */
+        :root {
+            --bg-color: #f4f4f5;
+            --text-main: #18181b;
+            --text-muted: #52525b;
+            --accent-color: #0d9488;
+            --code-bg: #27272a;
+            --code-text: #4ade80;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Space Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: var(--font-code);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-main);
+            font-family: var(--font-code);
+            font-weight: 700;
+            border: 1px solid var(--text-main);
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .back-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        /* --- Content Styling --- */
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #e4e4e7;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-family: var(--font-code);
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        h3 {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        /* --- Code Blocks --- */
+        .code-block {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-code);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* --- Challenge Quote --- */
+        blockquote {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* --- Flag Styling --- */
+        .flag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* --- Challenge Separator --- */
+        hr {
+            border: none;
+            border-top: 1px solid #e4e4e7;
+            margin: 35px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Using tab complete Writeup</h1>
+        <a href="../../writeups.html" class="back-btn">Back to List</a>
+    </header>
+
+    <div class="content">
+
+        
+        <!-- Challenge 1 -->
+        <h2>// Challenge 01 - One Shot File</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            The flag was located inside a file with an
+            intentionally long filename:
+        </p>
+
+        <div class="code-block">
+ZzzThisFlagFilenameIsRidiculouslyLongOnPurpose.txt
+        </div>
+
+        <p>
+            Instead of manually typing the entire filename,
+            we can use Tab Completion by typing the first
+            few characters of the filename:
+        </p>
+
+        <div class="code-block">
+cat Zzz
+        </div>
+
+        <p>
+            Press the <code>Tab</code> key to automatically
+            complete the filename.
+            The completed command will be:
+        </p>
+
+        <div class="code-block">
+cat ZzzThisFlagFilenameIsRidiculouslyLongOnPurpose.txt
+        </div>
+
+        <p>
+            After pressing Enter, the contents of the file
+            are displayed, revealing the flag.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{74b_c0mpl3t3_f1l3_70f15000}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 2 -->
+        <h2>// Challenge 02 - Two Shot File</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            Similar to the previous challenge, the flag
+            was stored inside a file with a very long
+            filename:
+        </p>
+
+        <div class="code-block">
+WhyWouldAnyoneNameAFileThisRidiculouslyLong.txt
+        </div>
+
+        <p>
+            We can start by typing the first few
+            characters of the filename:
+        </p>
+
+        <div class="code-block">
+cat Why
+        </div>
+
+        <p>
+            If multiple filenames match the entered
+            characters, pressing <code>Tab</code> twice
+            can display the available matches.
+        </p>
+
+        <p>
+            After identifying the correct filename,
+            we can type additional characters and use
+            Tab Completion again.
+        </p>
+
+        <p>
+            The final command to retrieve the flag is:
+        </p>
+
+        <div class="code-block">
+cat WhyWouldAnyoneNameAFileThisRidiculouslyLong.txt
+        </div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{74b_74b_c0mpl3t3_f1l3_3127f602}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 3 -->
+        <h2>// Challenge 03 - One Shot Dir</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            In this challenge, the flag was located
+            inside a directory with a long name.
+            The complete location of the flag file was:
+        </p>
+
+        <div class="code-block">
+/home/ctf-player/TheRealFlagIsHereReallyImNotLyingtxt/flag.txt
+        </div>
+
+        <p>
+            Tab Completion works not only with filenames
+            but also with directory names and paths.
+        </p>
+
+        <p>
+            We can start typing the directory path
+            and press the <code>Tab</code> key to
+            automatically complete the directory name.
+        </p>
+
+        <p>
+            The flag can be retrieved directly using
+            the following command:
+        </p>
+
+        <div class="code-block">
+cat /home/ctf-player/TheRealFlagIsHereReallyImNotLyingtxt/flag.txt
+        </div>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{d1r370r135_w0rk_700_1bde5ad7}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 4 -->
+        <h2>// Challenge 04 - Two Shot Dir</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            The flag was located inside the following
+            directory:
+        </p>
+
+        <div class="code-block">
+WhyWouldAnyoneUseAFilenameThisRidiculouslyLong
+        </div>
+
+        <p>
+            Instead of manually typing the entire
+            directory name, we can use Tab Completion
+            with the <code>cd</code> command.
+        </p>
+
+        <div class="code-block">
+cd Why
+        </div>
+
+        <p>
+            Press the <code>Tab</code> key to complete
+            the directory name.
+        </p>
+
+        <p>
+            The completed command will be:
+        </p>
+
+        <div class="code-block">
+cd WhyWouldAnyoneUseAFilenameThisRidiculouslyLong
+        </div>
+
+        <p>
+            After entering the directory, list its
+            contents using:
+        </p>
+
+        <div class="code-block">
+ls
+        </div>
+
+        <p>
+            Identify the file containing the flag and
+            read its contents using the <code>cat</code>
+            command.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{74b_74b_c0mpl3t3_d1r_3d1710n_a89105c7}</span>
+        </p>
+
+        <hr>
+
+        <!-- Challenge 5 -->
+        <h2>// Challenge 05 - tab-complete: Tab Race</h2>
+
+        <h3>Solution</h3>
+
+        <p>
+            This challenge tests how quickly we can
+            navigate nested directories using Tab
+            Completion.
+        </p>
+
+        <blockquote>
+            The challenge must be completed within
+            10 seconds after running the provided script.
+        </blockquote>
+
+        <p>
+            After running the challenge script,
+            I immediately typed the following command
+            without pressing Enter:
+        </p>
+
+        <div class="code-block">
+cat track/
+        </div>
+
+        <p>
+            I then repeatedly pressed the <code>Tab</code>
+            key approximately 10 times to automatically
+            complete the nested directory path and
+            the filename.
+        </p>
+
+        <div class="code-block">
+cat track/ [Tab] [Tab] [Tab] ... [Enter]
+        </div>
+
+        <p>
+            Once the complete path was automatically
+            filled in, I pressed Enter to execute
+            the command and retrieve the flag.
+        </p>
+
+        <p>
+            The entire process must be completed within
+            the given 10-second time limit.
+        </p>
+
+        <h3>Flag</h3>
+
+        <p>
+            <span class="flag">academy{74b_74b_74b_r4c1n6_a09e68ef}</span>
+        </p>
+
+        <hr>
+
+        
+
+    </div>
+
+</body>
+</html>
